@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoàng Duy Đông | Pokémon Trainer Portfolio</title>
+<meta name="claude:search" content="Portfolio học thuật của một sinh viên Ngôn ngữ Anh theo phong cách Pokémon anime: Trainer Card ở bìa, bảng Move Set cho kỹ năng, các mục Pokédex đánh số cho từng bài thực hành. Nền trời sáng, màu xanh dương, vàng điện và đỏ, Pokémon nhún nhảy và hiện bong bóng thoại khi bấm. Có thể xem như CV hoặc hồ sơ cá nhân kiểu game.">
+<meta name="description" content="Portfolio học thuật của Hoàng Duy Đông – Sinh viên Ngành Ngôn ngữ Anh, Trường Đại học Ngoại ngữ – ĐHQG Hà Nội, phong cách Pokémon Trainer Card và Pokédex.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Pokémon Trainer & Pokédex: nền trời sáng, Xanh Water, Vàng Electric, Đỏ Poké, viền mực xanh navy -->
+<style>
+:root{color-scheme:light;--ink:#1d2b4f;--ink2:#34436d;--paper:#f3f8ff;--water:#4aa3ff;--water2:#2b78e4;--wl:#d9ecff;--elec:#ffd23f;--elec2:#f2ae00;--el:#fff3c2;--red:#f0524f;--red2:#d23a3a;--rl:#ffe0de;--grass:#4cc98a;--gl:#d6f6e5;--pink:#ff9cc9;--lilac:#b7a4ff;--ll:#ebe5ff;--mute:#56627f;--head:'Baloo 2',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,sans-serif;--px:'Press Start 2P',monospace;--ease:cubic-bezier(.34,1.7,.6,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;font:400 16.5px/1.7 var(--body);color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--water2)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;margin:0;font-weight:800}
+button{font:inherit;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto;position:relative}
+section{position:relative;z-index:1;padding:clamp(70px,10vw,120px) 0}
+.box{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 rgba(29,43,79,.16)}
+.kick{display:inline-flex;align-items:center;gap:10px;font:400 10px var(--px);letter-spacing:.06em;padding:8px 14px 8px 8px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 rgba(29,43,79,.16)}
+.kick img{width:22px;height:22px;animation:spin 6s linear infinite}
+.kick em{font:600 13px var(--body);font-style:normal;color:var(--mute);letter-spacing:0}
+.ttl{font-size:clamp(34px,5vw,54px);margin:16px 0 0;display:inline-block;position:relative}
+.ttl::after{content:'';position:absolute;left:-4px;right:-4px;bottom:6px;height:14px;z-index:-1;border-radius:8px;background:var(--hl,var(--elec));transform:scaleX(0);transform-origin:left;transition:transform .9s .3s cubic-bezier(.6,0,.2,1)}
+.in .ttl::after,.ttl.in::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border:3px solid var(--ink);border-radius:999px;background:var(--elec);font:700 16px var(--body);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .25s var(--ease),box-shadow .25s,background .25s;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink),0 0 0 6px rgba(255,210,63,.35)}
+.btn:hover::after{left:130%}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.b2{background:var(--water);color:#fff}.btn.b2:hover{box-shadow:0 8px 0 var(--ink),0 0 0 6px rgba(74,163,255,.35)}
+.btn.b3{background:var(--red);color:#fff}.btn.b3:hover{box-shadow:0 8px 0 var(--ink),0 0 0 6px rgba(240,82,79,.3)}
+.btn.b4{background:#fff}
+.pic{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a,#d9ecff),var(--b,#fff3c2))}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.pic.ok img{opacity:1}.pic.ok .ph{display:none}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center}
+.ph span{font:700 14px var(--body);padding:6px 14px;background:rgba(255,255,255,.85);border:2px dashed var(--ink);border-radius:12px}
+.rv.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s,transform .9s var(--ease);transition-delay:calc(var(--i,0)*.12s)}
+.rv.rv.in{opacity:1;transform:none}
+@keyframes spin{to{rotate:360deg}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes wig{25%{rotate:-10deg}75%{rotate:10deg}}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+</style>
+</head>
+<body>
+
+<!-- ============ MÀN CHỜ: KHỞI ĐỘNG POKÉDEX ============ -->
+<style>
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 40%,#fff 0,#e2f0ff 70%);animation:lout .6s 1.7s forwards;pointer-events:none}
+.loader .dev{width:220px;padding:16px;background:var(--red);border:4px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink)}
+.loader .lens{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.loader .lens i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--c);animation:blink .5s infinite alternate;animation-delay:var(--d)}
+.loader .lens i:first-child{width:34px;height:34px;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#7cc8ff 20%,#2b78e4 80%)}
+.loader .scr{height:90px;border:4px solid var(--ink);border-radius:12px;background:#d8f7e6;display:grid;place-items:center;font:400 9px var(--px);color:var(--ink);overflow:hidden;position:relative}
+.loader .scr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,rgba(29,43,79,.08) 3px 4px)}
+.loader .bar{width:220px;height:16px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.loader .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grass),var(--elec));animation:load 1.5s ease-out forwards}
+.loader p{margin:0;font:700 17px var(--body)}
+@keyframes blink{to{filter:brightness(1.5)}}@keyframes load{to{width:100%}}
+@keyframes lout{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+</style>
+<div class="loader" aria-hidden="true"><div class="dev"><div class="lens"><i></i><i style="--c:#f0524f;--d:.1s"></i><i style="--c:#ffd23f;--d:.25s"></i><i style="--c:#4cc98a;--d:.4s"></i></div><div class="scr">LOADING...</div></div><div class="bar"><b></b></div><p>Đang khởi động Pokédex của Đông…</p></div>
+
+<!-- ============ NỀN TRỜI: MÂY, LẤP LÁNH ============ -->
+<style>
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#dff0ff 0%,#f3f8ff 45%,#fffbea 100%)}
+.sky::before{content:'';position:absolute;inset:0;background:radial-gradient(rgba(43,120,228,.1) 1.6px,transparent 2px) 0 0/26px 26px}
+.cloud{position:absolute;top:var(--t);left:-260px;width:var(--w);height:calc(var(--w)*.36);background:#fff;border-radius:999px;opacity:.85;animation:drift var(--s) linear infinite;animation-delay:var(--d)}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50%;height:140%;left:16%;bottom:20%}.cloud::after{width:36%;height:110%;right:14%;bottom:30%}
+@keyframes drift{to{transform:translateX(calc(100vw + 520px))}}
+.spark{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw var(--s) ease-in-out infinite;animation-delay:var(--d);opacity:.7}
+@keyframes tw{50%{transform:scale(.3) rotate(90deg);opacity:.15}}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
+.burst{position:fixed;z-index:151;pointer-events:none;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:bst .8s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes bst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.2);opacity:0}}
+</style>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<!-- ============ THANH ĐIỀU HƯỚNG ============ -->
+<style>
+.nav{position:fixed;z-index:120;top:14px;left:50%;translate:-50% 0;width:min(1180px,100% - 24px);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:3px solid var(--ink);border-radius:999px;box-shadow:0 6px 0 rgba(29,43,79,.16)}
+.brand{display:flex;align-items:center;gap:8px;font:800 18px var(--head);text-decoration:none;color:var(--ink);flex:none;padding-right:6px}
+.brand img{width:34px;height:34px;animation:spin 4s linear infinite;filter:drop-shadow(0 2px 0 rgba(29,43,79,.25))}
+.brand:hover img{animation-duration:.6s}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font:700 14px var(--body);color:var(--ink);text-decoration:none;transition:background .3s,color .3s,transform .25s var(--ease)}
+.links a i{font-size:13px}
+.links a:hover{background:var(--el);transform:translateY(-2px)}
+.links a.on{background:var(--ink);color:#fff}
+.exp{position:absolute;left:24px;right:24px;bottom:-9px;height:6px;border-radius:9px;background:rgba(29,43,79,.12);overflow:hidden}
+.exp b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--water),var(--grass),var(--elec));border-radius:9px}
+.exp span{position:absolute;right:0;top:-18px;font:400 8px var(--px);color:var(--ink)}
+@media(max-width:900px){.brand span{display:none}.links a{padding:8px 10px}.links a span{display:none}.links{justify-content:flex-start}}
+</style>
+<nav class="nav" id="nav" aria-label="Điều hướng">
+  <a class="brand" href="#cover"><img class="pball" alt="" data-ball><span>Đông's Pokédex</span></a>
+  <div class="links" id="links"><a href="#cover" class="on"><i class="fa-solid fa-id-card"></i><span>Trainer</span></a><a href="#about"><i class="fa-solid fa-user"></i><span>Giới thiệu</span></a><a href="#skills"><i class="fa-solid fa-bolt"></i><span>Move Set</span></a><a href="#edu"><i class="fa-solid fa-graduation-cap"></i><span>Học vấn</span></a><a href="#campus"><i class="fa-solid fa-map-location-dot"></i><span>Khuôn viên</span></a><a href="#projects"><i class="fa-solid fa-book-open"></i><span>Pokédex</span></a><a href="#reflect"><i class="fa-solid fa-feather"></i><span>Lời kết</span></a><a href="#rest"><i class="fa-solid fa-bed"></i><span>Sở thích</span></a><a href="#contact"><i class="fa-solid fa-envelope"></i><span>Liên hệ</span></a></div>
+  <div class="exp" aria-hidden="true"><b id="exp"></b></div>
+</nav>
+
+<!-- ============ POKÉMON: KHUNG CHUNG + BONG BÓNG THOẠI ============ -->
+<style>
+.mon{position:absolute;z-index:3;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mon .mi{display:block;position:relative;transform-origin:50% 100%;animation:breathe var(--br,3.2s) ease-in-out infinite;animation-delay:var(--bd,0s)}
+.mon img{width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(29,43,79,.12));opacity:0;transition:opacity .5s,filter .3s}
+.mon.got img{opacity:1}
+.mon .mph{position:absolute;inset:8%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--mc,#d9ecff));border:3px dashed var(--ink);font:800 15px var(--head);text-align:center}
+.mon.got .mph{display:none}
+.mon .sh{position:absolute;left:18%;right:18%;bottom:-4px;height:14px;border-radius:50%;background:rgba(29,43,79,.16);animation:shadow var(--br,3.2s) ease-in-out infinite;animation-delay:var(--bd,0s);z-index:-1}
+.mon:hover img{filter:drop-shadow(0 6px 0 rgba(29,43,79,.12)) drop-shadow(0 0 14px rgba(255,210,63,.9))}
+.mon:hover .mi{animation:hop .55s var(--ease)}
+.mon.hop .mi{animation:jump .6s var(--ease)}
+.mon .tap{position:absolute;top:-6px;right:6%;font:400 8px var(--px);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:5px 6px;animation:float 2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.mon:focus-visible{outline:3px dashed var(--water2);outline-offset:6px;border-radius:20px}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-8px) scale(1.015,.985)}}
+@keyframes shadow{50%{transform:scaleX(.82);opacity:.6}}
+@keyframes hop{40%{transform:translateY(-16px) rotate(-3deg)}}
+@keyframes jump{30%{transform:translateY(-34px) scale(1.06,.94)}60%{transform:translateY(0) scale(1.08,.9)}80%{transform:scale(.97,1.04)}}
+.say{position:fixed;z-index:140;width:min(330px,calc(100vw - 24px));padding:0;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 rgba(29,43,79,.2);opacity:0;transform:scale(.6) translateY(16px);transform-origin:var(--ox,50%) 100%;pointer-events:none;transition:opacity .25s,transform .4s var(--ease)}
+.say.show{opacity:1;transform:none;pointer-events:auto}
+.say.below{transform-origin:var(--ox,50%) 0}
+.say::after{content:'';position:absolute;left:var(--ox,50%);bottom:-13px;width:20px;height:20px;margin-left:-10px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);rotate:45deg}
+.say.below::after{bottom:auto;top:-13px;rotate:225deg}
+.say .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--ink);color:#fff;border-radius:16px 16px 0 0}
+.say .hd b{font:400 9px var(--px)}
+.say .hd strong{font:800 17px var(--head)}
+.say .ty{font:700 11px var(--body);padding:1px 9px;border-radius:999px;background:var(--tc);color:#fff;border:2px solid #fff}
+.say p{margin:0;padding:12px 16px 6px;font-size:15px;line-height:1.6;min-height:64px}
+.say small{display:block;padding:0 16px 12px;font:400 8px var(--px);color:var(--mute);text-align:right}
+.say .cl{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+</style>
+<div class="say" id="say" role="dialog" aria-live="polite" aria-label="Lời thoại Pokémon"><div class="hd"><b id="sayNo"></b><strong id="sayName"></strong><span id="sayTy"></span></div><button class="cl" id="sayX" type="button" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><p id="sayTx"></p><small>▼ CLICK TO CLOSE</small></div>
+
+<!-- ============ TRAINER CARD (BÌA) ============ -->
+<style>
+#cover{padding:clamp(110px,14vh,140px) 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:12px;font:700 15px var(--body)}
+.logo .pic{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);flex:none}.logo .ph{padding:0}.logo .ph span{border:0;background:none;padding:0;font:800 12px var(--head)}
+.tag{font:400 9px var(--px);padding:10px 14px;background:var(--elec);border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink)}
+.tcard{position:relative;overflow:visible;border-radius:34px;border-width:4px;box-shadow:0 12px 0 var(--ink)}
+.tc-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 24px;background:linear-gradient(90deg,var(--red),#ff7a6b);border-bottom:4px solid var(--ink);border-radius:30px 30px 0 0;color:#fff}
+.tc-top .lights{display:flex;gap:7px;align-items:center}
+.tc-top .lights i{width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:var(--c);animation:blink .7s infinite alternate;animation-delay:var(--d)}
+.tc-top .lights i:first-child{width:30px;height:30px;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#7cc8ff 20%,#2b78e4 80%);animation:none;box-shadow:0 0 0 3px #fff}
+.tc-top b{font:400 clamp(10px,1.3vw,13px) var(--px);letter-spacing:.08em;text-shadow:2px 2px 0 var(--ink)}
+.tc-top .idno{margin-left:auto;font:400 9px var(--px);background:rgba(29,43,79,.35);padding:7px 10px;border-radius:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,4vw,56px);align-items:center;padding:clamp(26px,4vw,46px)}
+.hi{margin:0;font:700 clamp(17px,2vw,20px) var(--body);color:var(--mute);display:flex;align-items:center;gap:10px}
+.hi img{width:26px;animation:wig 1.4s ease-in-out infinite}
+.name{font-size:clamp(50px,7.6vw,96px);line-height:1;margin:8px 0 12px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--water),9px 9px 0 var(--ink)}
+.name .wd{display:inline-block;white-space:nowrap}
+.name .l{display:inline-block;animation:drop .9s var(--ease) both;animation-delay:calc(1.7s + var(--i)*65ms)}
+.name .w3 .l{color:var(--elec)}
+.name.ready .l{animation:none}.name.ready .l:hover{animation:boing .5s;color:var(--water)}
+@keyframes drop{from{transform:translateY(-110px) scale(.4);opacity:0}}
+@keyframes boing{30%{transform:translateY(-14px) scale(1.15,.9)}60%{transform:translateY(0) scale(.92,1.1)}}
+.typer{font:700 clamp(17px,2vw,21px) var(--body);min-height:1.6em;margin:0 0 14px;color:var(--water2)}
+.typer::after{content:'▌';color:var(--red);animation:blink .5s infinite alternate;margin-left:2px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 14.5px var(--body);padding:6px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--c);transition:transform .3s var(--ease)}.pill:hover{transform:translateY(-3px) rotate(-2deg)}
+.intro{margin:0 0 20px;padding:16px 18px;background:var(--wl);border:3px solid var(--ink);border-radius:18px;position:relative;max-width:62ch}
+.intro::before{content:'TRAINER MEMO';position:absolute;top:-12px;left:16px;font:400 8px var(--px);background:var(--ink);color:#fff;padding:5px 8px;border-radius:6px}
+.badges{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.gym{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;background:var(--el);border:3px solid var(--ink);border-radius:999px}
+.gym svg{width:58px;height:58px;flex:none;animation:badge 5s ease-in-out infinite}
+.gym b{display:block;font:400 8px var(--px);color:var(--mute);margin-bottom:4px}.gym span{font:800 16px var(--head)}
+@keyframes badge{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(360deg)}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.stage{position:relative;width:100%;max-width:500px;justify-self:center;aspect-ratio:1/1.02}
+.stage .rays{position:absolute;inset:4% 8% 18%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.35) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite;-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%);mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.stage .ground{position:absolute;left:0;right:0;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#8ee3b5,#4cc98a 60%,#38a872);border:4px solid var(--ink);box-shadow:inset 0 -10px 0 rgba(29,43,79,.12)}
+.frame{position:absolute;left:24%;top:2%;width:52%;aspect-ratio:4/5;padding:10px;background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 var(--ink);rotate:-2deg;transition:rotate .5s var(--ease);z-index:2}
+.frame:hover{rotate:2deg}
+.frame .pic{width:100%;height:100%;border-radius:18px;border:3px solid var(--ink)}
+.frame .lbl{position:absolute;left:50%;bottom:-18px;translate:-50% 0;white-space:nowrap;font:800 14px var(--head);background:var(--water);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 12px}
+.mon.lucario{left:-6%;bottom:6%;width:46%;--br:3.6s;--mc:#cfe2ff}
+.mon.squirtle{right:-3%;bottom:3%;width:34%;--br:2.6s;--bd:.4s;--mc:#d9ecff}
+.mon.lucario .tap{right:auto;left:10%}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stage{max-width:420px;order:-1}}
+@media(max-width:520px){.tc-top .idno{margin-left:0}.hero{padding:22px 18px 30px}.name{-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--water),7px 7px 0 var(--ink)}}
+</style>
+<header id="cover">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><div class="pic"><span class="ph"><span>ULIS</span></span><img data-src="ulis-logo.jpg" alt="Logo Trường Đại học Ngoại ngữ"></div>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</div>
+      <span class="tag">DIGITAL PORTFOLIO · 2026</span>
+    </div>
+    <div class="tcard box">
+      <div class="tc-top"><span class="lights"><i></i><i style="--c:#ff9cc9;--d:.1s"></i><i style="--c:#ffd23f;--d:.3s"></i><i style="--c:#4cc98a;--d:.5s"></i></span><b>TRAINER CARD</b><span class="idno">ID No. 26040508</span></div>
+      <div class="hero">
+        <div>
+          <p class="hi"><img class="pball" data-ball alt="">Xin chào, mình là</p>
+          <h1 class="name" id="name"><span class="w1">Hoàng</span> <span class="w2">Duy</span> <span class="w3">Đông</span></h1>
+          <p class="typer" id="typer" aria-hidden="true"></p>
+          <div class="pills"><span class="pill" style="--c:var(--wl)"><i class="fa-solid fa-language"></i>Sinh viên Ngành Ngôn ngữ Anh</span><span class="pill" style="--c:var(--el)"><i class="fa-solid fa-building-columns"></i>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</span></div>
+          <p class="intro">Nơi giao thoa giữa ngôn ngữ, văn hóa và công nghệ số. Portfolio tổng hợp hành trình học tập học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo, nơi tôi rèn luyện cách dùng công cụ số để học và sử dụng tiếng Anh hiệu quả hơn.</p>
+          <div class="badges">
+            <div class="gym"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset=".55" stop-color="#2b78e4"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><path d="M50 4 L88 26 L88 74 L50 96 L12 74 L12 26 Z" fill="url(#gbg)" stroke="#1d2b4f" stroke-width="6" stroke-linejoin="round"/><path d="M50 18 L76 33 L76 67 L50 82 L24 67 L24 33 Z" fill="#fff" opacity=".25"/><text x="50" y="50" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#fff" stroke="#1d2b4f" stroke-width="1.5">ULIS</text><text x="50" y="68" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#1d2b4f">VNU 2026</text></svg><div><b>GYM BADGE</b><span>ULIS – VNU 2026</span></div></div>
+          </div>
+          <div class="ctas"><a class="btn" href="#projects"><i class="fa-solid fa-book-open"></i>Khám phá Dự án</a><a class="btn b2" href="#contact"><i class="fa-regular fa-envelope"></i>Thông tin Liên hệ</a></div>
+        </div>
+        <div class="stage" id="stage">
+          <span class="rays" aria-hidden="true"></span>
+          <span class="ground" aria-hidden="true"></span>
+          <figure class="frame" style="margin:0">
+            <div class="pic" style="--a:#d9ecff;--b:#fff3c2"><span class="ph"><span>ảnh của mình</span></span><img data-src="avatar.png" alt="Ảnh chân dung Hoàng Duy Đông"></div>
+            <span class="lbl">TRAINER · ĐÔNG</span>
+          </figure>
+          <button class="mon lucario" data-mon="lucario" type="button" aria-label="Lucario – bấm để nghe giới thiệu"></button>
+          <button class="mon squirtle" data-mon="squirtle" type="button" aria-label="Squirtle – bấm để nghe giới thiệu"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ CHỈ SỐ ============ -->
+<style>
+#stats{padding:40px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,24px)}
+.stat{padding:18px 18px 16px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.stat:hover{transform:translateY(-6px) rotate(-1deg)}
+.stat .k{font:400 8px var(--px);color:var(--mute)}
+.stat b{display:block;font:800 clamp(42px,5vw,58px)/1 var(--head);margin:8px 0 4px;color:var(--c2)}
+.stat span{font:600 14.5px var(--body)}
+.stat .hp{margin-top:12px;height:12px;border:2px solid var(--ink);border-radius:99px;background:#eef2f8;overflow:hidden}
+.stat .hp i{display:block;height:100%;width:0;background:var(--c);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.stat.in .hp i{width:100%}
+.stat::after{content:'';position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.18}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="stats">
+  <div class="wrap stats">
+    <div class="stat box rv" style="--c:var(--red);--c2:var(--red2)"><span class="k">STAT 01</span><b data-n="6">0</b><span>bài thực hành đã nộp</span><div class="hp"><i></i></div></div>
+    <div class="stat box rv" style="--c:var(--water);--c2:var(--water2);--i:1"><span class="k">STAT 02</span><b data-n="29">0</b><span>ảnh minh chứng ở bài 1</span><div class="hp"><i></i></div></div>
+    <div class="stat box rv" style="--c:var(--elec);--c2:var(--elec2);--i:2"><span class="k">STAT 03</span><b data-n="10">0</b><span>nguồn học thuật ở bài 2</span><div class="hp"><i></i></div></div>
+    <div class="stat box rv" style="--c:var(--grass);--c2:#23a066;--i:3"><span class="k">STAT 04</span><b data-n="9">0</b><span>prompt thử nghiệm ở bài 3</span><div class="hp"><i></i></div></div>
+  </div>
+</section>
+
+<!-- ============ GIỚI THIỆU: HỘP THOẠI + MUDKIP ============ -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);margin-top:44px;align-items:start}
+.dlgbox{position:relative;padding:clamp(26px,4vw,40px);border-width:4px;border-radius:26px;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--ink),0 14px 0 6px rgba(29,43,79,.18);margin:9px}
+.dlgbox p{margin:0 0 14px}
+.dlgbox h3{font-size:26px;margin:20px 0 8px;color:var(--water2)}
+.dlgbox .more{position:absolute;right:24px;bottom:14px;color:var(--red);animation:nudge .7s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateY(6px)}}
+.sig{font:800 26px var(--head);text-align:right;margin:4px 30px 0 0;color:var(--water2)}
+.mon.mudkip{right:-14px;top:-96px;width:138px;--br:2.8s;--mc:#d9ecff}
+.bubbles{position:absolute;right:30px;top:-110px;width:120px;height:120px;pointer-events:none;z-index:2}
+.bubbles i{position:absolute;bottom:0;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;border:2px solid rgba(43,120,228,.7);background:radial-gradient(circle at 30% 30%,#fff 0 25%,rgba(124,200,255,.35) 30%);animation:bub var(--s) ease-in infinite;animation-delay:var(--d);opacity:0}
+@keyframes bub{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-150px) scale(1.1);opacity:0}}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.tb{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;font:700 15px var(--body);text-align:left;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.tb i{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;border:2px solid var(--ink)}
+.tb:hover{transform:translateY(-4px)}
+.tb[aria-selected=true]{background:var(--c);color:#fff;box-shadow:0 5px 0 var(--ink),0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent)}
+.tb[aria-selected=true] i{background:#fff;color:var(--c)}
+.card{padding:24px;min-height:220px;animation:cardin .55s var(--ease);position:relative;overflow:hidden}
+.card::before{content:attr(data-k);position:absolute;right:16px;top:14px;font:400 8px var(--px);color:var(--mute)}
+@keyframes cardin{from{transform:scale(.7) rotateX(50deg);opacity:0}}
+.card h3{font-size:25px;margin-bottom:12px}
+.card ul{margin:0;padding:0;list-style:none}.card li{position:relative;padding-left:28px;margin-bottom:10px}
+.card li::before{content:'';position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:linear-gradient(var(--red) 0 45%,var(--ink) 45% 58%,#fff 58%)}
+.card p{margin:0}
+@media(max-width:900px){.about{grid-template-columns:1fr;margin-top:96px}.mon.mudkip{width:112px;top:-82px}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <div class="rv"><span class="kick"><img data-ball alt="">ROUTE 01 <em>· About</em></span><br><h2 class="ttl" style="--hl:var(--wl)">Giới thiệu bản thân</h2></div>
+    <div class="about">
+      <article class="dlgbox box rv">
+        <span class="bubbles" id="bubbles" aria-hidden="true"></span>
+        <button class="mon mudkip" data-mon="mudkip" type="button" aria-label="Mudkip – bấm để nghe giới thiệu"></button>
+        <p>Xin chào! Mình là <b>Hoàng Duy Đông</b>, sinh viên Ngành Ngôn ngữ Anh tại Trường Đại học Ngoại ngữ – ĐHQG Hà Nội. Portfolio này tổng hợp 6 bài thực hành thuộc các mảng Kỹ năng số, Khai thác thông tin học thuật và Ứng dụng AI trong học ngoại ngữ. Mỗi bài được trình bày theo tư duy <b>Đề bài – Giải pháp – Kết quả</b> để thể hiện năng lực triển khai thực tế.</p>
+        <h3>Đôi nét về bản thân</h3>
+        <p>Mình yêu thích tiếng Anh vì đó là cánh cửa mở ra những nền văn hóa, câu chuyện và cơ hội mới. Mình quan tâm đến biên – phiên dịch, ngôn ngữ học ứng dụng và cách công nghệ, đặc biệt là AI, giúp người học ngoại ngữ tiến bộ nhanh hơn mà vẫn giữ được tư duy độc lập.</p>
+        <div class="sig">~ Duy Đông ~</div>
+        <span class="more" aria-hidden="true">▼</span>
+      </article>
+      <div class="rv" style="--i:1">
+        <div class="types" role="tablist" id="tabs">
+          <button class="tb" role="tab" aria-selected="true" data-t="0" style="--c:#a8a77a"><i class="fa-solid fa-star"></i>Tổng quan</button>
+          <button class="tb" role="tab" aria-selected="false" data-t="1" style="--c:#4a90f0"><i class="fa-solid fa-envelope"></i>Liên hệ</button>
+          <button class="tb" role="tab" aria-selected="false" data-t="2" style="--c:#e8a800"><i class="fa-solid fa-graduation-cap"></i>Học vấn</button>
+          <button class="tb" role="tab" aria-selected="false" data-t="3" style="--c:#3fae6f"><i class="fa-solid fa-bullseye"></i>Mục tiêu học phần</button>
+        </div>
+        <div class="card box" data-p="0" data-k="NORMAL"><h3>Tổng quan</h3><ul><li>Sinh viên Ngành Ngôn ngữ Anh – ULIS, ĐHQG Hà Nội</li><li>6 bài thực hành học phần VNU1001, đã nộp đầy đủ</li><li>Quan tâm: biên – phiên dịch, ngôn ngữ học ứng dụng, AI trong học ngoại ngữ</li></ul></div>
+        <div class="card box" data-p="1" data-k="WATER" hidden><h3>Thông tin liên hệ</h3><ul><li>Email: weidong10219@gmail.com</li><li>MSSV: 26040508</li><li>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội – Ngành Ngôn ngữ Anh</li></ul></div>
+        <div class="card box" data-p="2" data-k="ELECTRIC" hidden><h3>Học vấn</h3><p>Sinh viên Ngành Ngôn ngữ Anh, Trường Đại học Ngoại ngữ – ĐHQG Hà Nội. Tập trung vào bốn kỹ năng ngôn ngữ, ngữ âm – ngữ pháp, văn hóa Anh – Mỹ và kỹ năng biên – phiên dịch.</p></div>
+        <div class="card box" data-p="3" data-k="GRASS" hidden><h3>Mục tiêu học phần</h3><ul><li>Làm chủ các kỹ năng số nền tảng phục vụ học tập và nghiên cứu.</li><li>Biết tìm kiếm, đánh giá và trích dẫn nguồn tài liệu tiếng Anh đáng tin cậy.</li><li>Ứng dụng AI tạo sinh một cách sáng tạo, có trách nhiệm và đúng liêm chính học thuật.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KỸ NĂNG: MOVE SET + LUXRAY ============ -->
+<style>
+#skills{background:linear-gradient(180deg,transparent,rgba(255,210,63,.16) 30%,rgba(255,210,63,.16) 70%,transparent)}
+.skhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.skhead p{max-width:52ch;margin:14px 0 0;color:var(--mute)}
+.lux{position:relative;width:230px;height:200px;flex:none}
+.mon.luxray{left:10px;bottom:0;width:210px;--br:2.4s;--mc:#fff3c2}
+.bolt{position:absolute;width:34px;left:var(--x);top:var(--y);rotate:var(--r);opacity:0;animation:zap var(--s) steps(1) infinite;animation-delay:var(--d);pointer-events:none;z-index:4}
+@keyframes zap{0%,100%{opacity:0}10%{opacity:1}20%{opacity:0}26%{opacity:1}34%{opacity:0}}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:26px}
+.set{padding:22px clamp(16px,2.6vw,26px) 26px;position:relative}
+.set h3{display:flex;align-items:center;gap:12px;font-size:24px;margin-bottom:18px}
+.set h3 i{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--c);color:#fff;border:3px solid var(--ink);font-size:19px}
+.set h3 small{margin-left:auto;font:400 8px var(--px);color:var(--mute)}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 14px 12px;border:3px solid var(--ink);border-radius:16px;background:var(--bg);text-align:left;cursor:pointer;box-shadow:0 5px 0 var(--ink);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.mv::before{content:'▶';position:absolute;left:8px;top:14px;font-size:11px;color:var(--red);opacity:0;transform:translateX(-6px);transition:.3s}
+.mv:hover{transform:translateY(-4px);box-shadow:0 9px 0 var(--ink)}
+.mv:hover::before{opacity:1;transform:none}
+.mv:hover b{padding-left:14px}
+.mv b{font:800 18px/1.15 var(--head);transition:padding .3s}
+.mv small{font:500 13.5px var(--body);color:var(--mute)}
+.mv .ty{margin-top:6px;font:700 11px var(--body);padding:2px 10px;border-radius:999px;background:var(--c);color:#fff;border:2px solid var(--ink)}
+.mv .ty i{margin-right:4px}
+.mv.fire{animation:flash .5s}
+@keyframes flash{30%{background:#fff;box-shadow:0 0 0 6px var(--elec),0 5px 0 var(--ink)}}
+.battle{margin-top:26px;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;border:4px solid var(--ink);background:#fff;box-shadow:0 0 0 5px var(--elec),0 0 0 8px var(--ink)}
+.battle i{font-size:22px;color:var(--elec2);flex:none}
+.battle p{margin:0;font:700 16px var(--body);min-height:1.7em}
+.battle.zap{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}}
+@media(max-width:900px){.sets{grid-template-columns:1fr}.lux{width:190px;height:170px}.mon.luxray{width:170px}}
+@media(max-width:420px){.moves{grid-template-columns:1fr}}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <div class="skhead">
+      <div class="rv"><span class="kick"><img data-ball alt="">ROUTE 02 <em>· Move Set</em></span><br><h2 class="ttl" style="--hl:var(--el)">Tools &amp; Kỹ năng nổi bật</h2>
+        <p>Bộ chiêu thức của mình: bấm vào từng chiêu để xem Luxray thông báo trên khung trận đấu.</p></div>
+      <div class="lux rv" style="--i:1" id="lux">
+        <button class="mon luxray" data-mon="luxray" type="button" aria-label="Luxray – bấm để nghe giới thiệu"></button>
+      </div>
+    </div>
+    <div class="sets">
+      <div class="set box rv" style="--c:var(--elec2)"><h3><i class="fa-solid fa-laptop"></i>Công cụ &amp; Nền tảng<small>4 MOVES</small></h3><div class="moves">
+        <button class="mv" type="button" style="--bg:#fff8dc;--c:var(--elec2)" data-k="t"><b>Microsoft Office</b><small>Word, PowerPoint, Excel</small><span class="ty"><i class="fa-solid fa-bolt"></i>Hệ Công nghệ</span></button>
+        <button class="mv" type="button" style="--bg:#fff8dc;--c:var(--elec2)" data-k="t"><b>Canva</b><small>Visual &amp; Editorial Design</small><span class="ty"><i class="fa-solid fa-bolt"></i>Hệ Công nghệ</span></button>
+        <button class="mv" type="button" style="--bg:#fff8dc;--c:var(--elec2)" data-k="t"><b>AI Prompt Engineering</b><small>ChatGPT / Gemini / Claude</small><span class="ty"><i class="fa-solid fa-bolt"></i>Hệ Công nghệ</span></button>
+        <button class="mv" type="button" style="--bg:#fff8dc;--c:var(--elec2)" data-k="t"><b>Google Workspace</b><small>Docs, Drive, Meet</small><span class="ty"><i class="fa-solid fa-bolt"></i>Hệ Công nghệ</span></button></div></div>
+      <div class="set box rv" style="--c:var(--water2);--i:1"><h3><i class="fa-solid fa-comments"></i>Kỹ năng Ngôn ngữ<small>4 MOVES</small></h3><div class="moves">
+        <button class="mv" type="button" style="--bg:#e6f2ff;--c:var(--water2)" data-k="l"><b>Biên – Phiên dịch</b><small>Anh ↔ Việt</small><span class="ty"><i class="fa-solid fa-droplet"></i>Hệ Ngôn ngữ</span></button>
+        <button class="mv" type="button" style="--bg:#e6f2ff;--c:var(--water2)" data-k="l"><b>Academic Writing</b><small>&amp; APA Citation</small><span class="ty"><i class="fa-solid fa-droplet"></i>Hệ Ngôn ngữ</span></button>
+        <button class="mv" type="button" style="--bg:#e6f2ff;--c:var(--water2)" data-k="l"><b>Thuyết trình</b><small>&amp; Giao tiếp tiếng Anh</small><span class="ty"><i class="fa-solid fa-droplet"></i>Hệ Ngôn ngữ</span></button>
+        <button class="mv" type="button" style="--bg:#e6f2ff;--c:var(--water2)" data-k="l"><b>Tra cứu nguồn</b><small>&amp; Đánh giá nguồn học thuật</small><span class="ty"><i class="fa-solid fa-droplet"></i>Hệ Ngôn ngữ</span></button></div></div>
+    </div>
+    <div class="battle rv" id="battle"><i class="fa-solid fa-bolt"></i><p id="bmsg">Luxray đang chờ lệnh… Hãy chọn một chiêu thức!</p></div>
+  </div>
+</section>
+
+<!-- ============ HỌC VẤN: LEAGUE PASS ============ -->
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,60px);align-items:center;margin-top:44px}
+.pass{position:relative;padding:12px 12px 52px;border-radius:26px;rotate:-2deg;transition:rotate .5s var(--ease),transform .5s var(--ease);background:linear-gradient(160deg,#fff,var(--wl))}
+.pass:hover{rotate:1deg;transform:scale(1.02)}
+.pass .pic{aspect-ratio:4/3;border-radius:18px;border:3px solid var(--ink)}
+.pass figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:800 19px var(--head)}
+.pass .holo{position:absolute;inset:12px 12px 52px;border-radius:18px;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(183,164,255,.35) 50%,transparent 60%) -200% 0/250% 100% no-repeat;animation:holo 4s ease-in-out infinite}
+@keyframes holo{60%,100%{background-position:200% 0}}
+.eb{padding:28px 30px;position:relative}
+.eb .k{position:absolute;top:-14px;left:22px;font:400 8px var(--px);background:var(--elec);border:3px solid var(--ink);border-radius:8px;padding:6px 10px}
+.eb h3{font-size:clamp(23px,2.7vw,30px);margin-bottom:4px}
+.eb .m{font:800 18px var(--head);color:var(--water2);margin:0 0 14px}
+.eb p{margin:0 0 10px}
+.eb .maj{display:inline-block;font:800 19px var(--head);padding:4px 16px;background:var(--elec);border:3px solid var(--ink);border-radius:999px}
+@media(max-width:860px){.edu{grid-template-columns:1fr}}
+</style>
+<section id="edu">
+  <div class="wrap">
+    <div class="rv"><span class="kick"><img data-ball alt="">ROUTE 03 <em>· Education</em></span><br><h2 class="ttl" style="--hl:var(--gl)">Education · Học vấn</h2></div>
+    <div class="edu">
+      <figure class="pass box rv" style="margin:0"><div class="pic" style="--a:#d6f6e5;--b:#d9ecff"><span class="ph"><span>cổng trường ULIS</span></span><img data-src="ulis-sign.jpg" alt="Biển tên Trường Đại học Ngoại ngữ"></div><span class="holo" aria-hidden="true"></span><figcaption>ULIS · Trainer School</figcaption></figure>
+      <div class="eb box rv" style="--i:1">
+        <span class="k">LEAGUE PASS</span>
+        <h3>University of Languages and International Studies</h3>
+        <p class="m">Creating Opportunities Together</p>
+        <p>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</p>
+        <p><span class="maj">Ngành Ngôn ngữ Anh</span></p>
+        <p>MSSV: 26040508 · Lớp học phần VNU1001 QHF6 · Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</p>
+        <p style="color:var(--mute)">Tập trung phát triển năng lực ngôn ngữ toàn diện, hiểu biết liên văn hóa và khả năng ứng dụng công nghệ, AI vào học tập, dịch thuật và nghiên cứu ngôn ngữ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KHUÔN VIÊN: BẢN ĐỒ ĐỊA ĐIỂM ============ -->
+<style>
+.locs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,26px);margin-top:44px}
+.loc{margin:0;padding:10px 10px 14px;border-radius:22px;transition:transform .45s var(--ease),box-shadow .3s}
+.loc:hover{transform:translateY(-10px) rotate(var(--rr));box-shadow:0 14px 0 rgba(29,43,79,.16),0 0 0 6px color-mix(in srgb,var(--c) 40%,transparent)}
+.loc .pic{aspect-ratio:3/4;border-radius:16px;border:3px solid var(--ink)}
+.loc .pin{position:absolute;top:-16px;left:50%;translate:-50% 0;z-index:3;width:34px;height:34px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--c);border:3px solid var(--ink);display:grid;place-items:center;transition:translate .4s var(--ease)}
+.loc .pin::after{content:'';width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.loc:hover .pin{translate:-50% -8px}
+.loc{position:relative}
+.loc figcaption{margin-top:10px;font:700 15px/1.35 var(--body);text-align:center}
+.loc figcaption b{display:block;font:400 8px var(--px);color:var(--mute);margin-bottom:4px}
+@media(max-width:900px){.locs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 26px;margin-top:20px}.loc{flex:0 0 min(68%,250px);scroll-snap-align:center}}
+</style>
+<section id="campus">
+  <div class="wrap">
+    <div class="rv"><span class="kick"><img data-ball alt="">TOWN MAP <em>· Campus</em></span><br><h2 class="ttl" style="--hl:var(--wl)">Khuôn viên · Nơi mình học tập</h2></div>
+    <div class="locs" id="locs"></div>
+  </div>
+</section>
+
+<!-- ============ DỰ ÁN: POKÉDEX ENTRIES + MIMIKYU ============ -->
+<style>
+#projects{background:linear-gradient(180deg,transparent,rgba(183,164,255,.16) 20%,rgba(183,164,255,.16) 80%,transparent)}
+.phead{position:relative;padding-right:170px}
+.pintro{max-width:64ch;margin:16px 0 22px}
+.mimi{position:absolute;right:0;bottom:-30px;width:170px;height:190px;overflow:hidden;pointer-events:none}
+.mimi .mon{pointer-events:auto;left:10px;bottom:0;width:150px;--br:3s;--mc:#fff3c2;animation:peek 7s ease-in-out infinite}
+.mimi .mon.stay{animation:none}
+@keyframes peek{0%,8%{transform:translateY(80%) rotate(8deg)}20%,55%{transform:translateY(4%) rotate(-4deg)}62%{transform:translateY(4%) rotate(6deg)}75%,100%{transform:translateY(80%) rotate(8deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.chips a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;text-decoration:none;color:var(--ink);font:600 14.5px var(--body);background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);transition:transform .25s var(--ease),background .25s}
+.chips a b{font:400 9px var(--px);padding:8px 8px;border-radius:999px;background:var(--c);border:2px solid var(--ink)}
+.chips a:hover{transform:translateY(-3px);background:var(--c)}
+.dexes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,32px);perspective:1200px}
+.dex{position:relative;padding:4px;border-radius:28px;background:var(--ink);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease-out,box-shadow .3s;box-shadow:0 10px 0 rgba(29,43,79,.2)}
+.dex:hover{background:conic-gradient(from var(--ang),var(--red),var(--elec),var(--grass),var(--water),var(--lilac),var(--red));animation:ang 2.5s linear infinite;box-shadow:0 16px 0 rgba(29,43,79,.2),0 0 34px color-mix(in srgb,var(--c) 70%,transparent)}
+@keyframes ang{to{--ang:360deg}}
+.dx{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:24px;overflow:hidden}
+.dsc{position:relative;height:132px;margin:12px 12px 0;border:3px solid var(--ink);border-radius:16px;background:radial-gradient(circle at 80% 30%,rgba(255,255,255,.7),transparent 50%),var(--c);overflow:hidden}
+.dsc::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,rgba(29,43,79,.07) 3px 4px)}
+.dsc::after{content:'';position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,rgba(255,255,255,.65),transparent);animation:scan 3s linear infinite;animation-delay:calc(var(--k)*.4s)}
+@keyframes scan{to{top:110%}}
+.dsc .no{position:absolute;left:14px;top:14px;font:400 clamp(18px,2vw,22px) var(--px);color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.dsc .rn{position:absolute;right:12px;bottom:-24px;font:800 110px/1 var(--head);color:rgba(255,255,255,.5);-webkit-text-stroke:2px rgba(29,43,79,.25);transition:transform .5s var(--ease)}
+.dex:hover .rn{transform:translateY(-8px) rotate(-6deg) scale(1.06)}
+.dsc .mc{position:absolute;left:14px;bottom:12px;font:700 12.5px var(--body);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 10px}
+.got-stamp{position:absolute;right:-8px;top:-12px;z-index:3;display:flex;align-items:center;gap:6px;padding:6px 12px;font:400 8px var(--px);background:var(--grass);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);rotate:8deg;transition:rotate .5s var(--ease)}
+.dex:hover .got-stamp{rotate:-8deg}
+.db{padding:16px 20px 22px;display:flex;flex-direction:column;flex:1}
+.db .ch{font:600 13px var(--body);color:var(--mute);margin:0 0 6px}
+.db h3{font-size:clamp(20px,2vw,23px);margin-bottom:10px}
+.db .goal{margin:0 0 14px;font-size:15.5px}
+.db .goal q{display:block;margin-top:6px;font-weight:600;color:var(--water2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.tags span{font:700 12px var(--body);padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--t)}
+.meta{display:flex;flex-wrap:wrap;gap:12px;font:600 13.5px var(--body);color:var(--mute);margin:auto 0 16px;padding-top:4px}.meta i{margin-right:5px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{min-height:44px;padding:6px 16px;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+@media(max-width:1100px){.dexes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.dexes{grid-template-columns:1fr}.phead{padding-right:0;padding-bottom:150px}.mimi{bottom:0;width:150px;height:160px}.mimi .mon{width:130px}}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="phead">
+      <div class="rv"><span class="kick"><img data-ball alt="">POKEDEX <em>· 6/6 entries</em></span><br><h2 class="ttl" style="--hl:var(--ll)">Bài tập &amp; Dự án tiêu biểu</h2>
+        <p class="pintro">Tổng hợp một số bài tập của học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo trên LMS ĐHQG Hà Nội.</p></div>
+      <div class="mimi"><button class="mon mimikyu" data-mon="mimikyu" type="button" aria-label="Mimikyu – bấm để nghe giới thiệu"></button></div>
+    </div>
+    <nav class="chips rv" id="chips" aria-label="Danh sách bài tập"></nav>
+    <div class="dexes" id="dexes"></div>
+  </div>
+</section>
+
+<!-- ============ LỜI KẾT ============ -->
+<style>
+.fly{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.quote{margin:24px 0 0;font:800 clamp(24px,3.2vw,36px)/1.35 var(--head)}
+.quote mark{background:linear-gradient(var(--elec),var(--elec)) 0 88%/0 40% no-repeat;color:inherit;transition:background-size 1.2s .4s cubic-bezier(.6,0,.2,1)}
+.in .quote mark{background-size:100% 40%}
+.flypic{padding:12px;border-radius:28px;rotate:2deg;transition:rotate .5s var(--ease)}.flypic:hover{rotate:-1deg}
+.flypic .pic{aspect-ratio:16/11;border-radius:18px;border:3px solid var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,28px);margin-top:50px}
+.nt{padding:26px 22px 22px;position:relative;border-top:10px solid var(--c);transition:transform .4s var(--ease)}
+.nt:hover{transform:translateY(-8px)}
+.nt .r{position:absolute;top:-24px;right:18px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--c);border:3px solid var(--ink);font:400 12px var(--px);color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.nt h3{font-size:21px;margin-bottom:10px}.nt p{margin:0 0 8px;font-size:15.5px}
+.lk{margin-top:36px;padding:26px 28px}
+.lk h3{font-size:22px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.lk ol{margin:0;padding-left:0;list-style:none;columns:2;column-gap:30px;counter-reset:n}
+.lk li{counter-increment:n;margin-bottom:10px;break-inside:avoid;display:flex;gap:10px;align-items:baseline}
+.lk li::before{content:'#00' counter(n);font:400 9px var(--px);color:var(--red2);flex:none}
+.lk a{font-weight:600;color:var(--ink);text-decoration-color:var(--water);text-underline-offset:4px}
+.lk a:hover{color:var(--water2)}
+@media(max-width:860px){.fly,.notes{grid-template-columns:1fr}.notes{gap:36px}.lk ol{columns:1}}
+</style>
+<section id="reflect">
+  <div class="wrap">
+    <div class="fly">
+      <div class="rv"><span class="kick"><img data-ball alt="">REFLECT &amp; GROW <em>· Lời kết</em></span><br><h2 class="ttl" style="--hl:var(--el)">Fly Beyond Languages</h2>
+        <p class="quote">“Ngôn ngữ là đôi cánh đưa mình đến với thế giới, và <mark>công nghệ giúp đôi cánh ấy bay xa hơn.</mark>”</p></div>
+      <div class="flypic box rv" style="--i:1"><div class="pic" style="--a:#fff3c2;--b:#d9ecff"><span class="ph"><span>fly beyond</span></span><img data-src="fly-beyond.jpg" alt="Fly Beyond Languages"></div></div>
+    </div>
+    <div class="notes">
+      <article class="nt box rv" style="--c:var(--water)"><span class="r">1</span><h3>Trải nghiệm &amp; cảm nhận về chuỗi dự án</h3><p>Học phần giúp tôi nhận ra công nghệ số và AI không thay thế việc học ngôn ngữ, mà là công cụ mạnh mẽ để luyện tập, tra cứu và sáng tạo. Tôi biết cách khai thác chúng có chọn lọc để học tiếng Anh chủ động và hiệu quả hơn.</p></article>
+      <article class="nt box rv" style="--c:var(--elec2);--i:1"><span class="r">2</span><h3>Kiến thức &amp; kỹ năng cốt lõi</h3><p>Tìm kiếm, đánh giá và kiểm chứng thông tin học thuật bằng tiếng Anh.</p><p>Thiết kế prompt, sử dụng AI có trách nhiệm và sáng tạo học liệu số song ngữ.</p><p>Cộng tác trực tuyến, trình bày sản phẩm và phản tư quá trình thực hiện.</p></article>
+      <article class="nt box rv" style="--c:var(--red);--i:2"><span class="r">3</span><h3>Thử thách &amp; định hướng</h3><p>Thử thách lớn nhất là biết khi nào nên tin và khi nào cần kiểm chứng lại kết quả từ AI, nhất là với sắc thái ngôn ngữ và văn hóa. Tôi sẽ tiếp tục rèn luyện kỹ năng dịch thuật, viết học thuật và làm chủ công nghệ để trở thành người làm ngôn ngữ chuyên nghiệp, linh hoạt.</p></article>
+    </div>
+    <div class="lk box rv"><h3><i class="fa-solid fa-list-ol" style="color:var(--red)"></i>Tổng hợp đường dẫn bài tập</h3><ol id="lklist"></ol></div>
+  </div>
+</section>
+
+<!-- ============ SỞ THÍCH: KHU NGHỈ NGƠI CỦA SNORLAX ============ -->
+<style>
+#rest{padding-bottom:40px}
+.restbox{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,50px);align-items:end;margin-top:40px;padding:clamp(24px,4vw,40px);border-radius:34px;background:linear-gradient(180deg,#e9f5ff,#fff 60%);overflow:hidden}
+.hill{position:relative;height:clamp(250px,30vw,330px)}
+.hill::before{content:'';position:absolute;left:-10%;right:-10%;bottom:-60px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#8ee3b5,#4cc98a 60%,#38a872);border:4px solid var(--ink)}
+.mon.snorlax{left:50%;bottom:62px;width:min(300px,80%);translate:-50% 0;--br:4.5s;--mc:#d6e8f0}
+.mon.snorlax .mi{animation-name:snore}
+@keyframes snore{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.97)}}
+.zz{position:absolute;left:62%;bottom:62%;pointer-events:none;z-index:4}
+.zz span{position:absolute;font:800 var(--z) var(--head);color:var(--water2);-webkit-text-stroke:1.5px var(--ink);animation:zz 3.6s ease-in infinite;animation-delay:var(--d);opacity:0}
+@keyframes zz{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(60px,-120px) scale(1.2) rotate(15deg);opacity:0}}
+.hobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:0;list-style:none}
+.hobs li{display:flex;align-items:center;gap:12px;padding:14px;font:700 15px var(--body);border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--ink);transition:transform .35s var(--ease),background .3s}
+.hobs li:hover{transform:translateY(-6px) rotate(-1.5deg);background:var(--c)}
+.hobs i{width:44px;height:44px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:14px;background:var(--c);font-size:18px}
+.hobs li:hover i{animation:wig .5s}
+.rest-note{margin:0 0 18px;color:var(--mute)}
+@media(max-width:860px){.restbox{grid-template-columns:1fr}.hobs{grid-template-columns:1fr}}
+</style>
+<section id="rest">
+  <div class="wrap">
+    <div class="rv"><span class="kick"><img data-ball alt="">REST AREA <em>· Sở thích</em></span><br><h2 class="ttl" style="--hl:var(--gl)">Sở thích · Giờ nghỉ của Trainer</h2></div>
+    <div class="restbox box rv">
+      <div>
+        <p class="rest-note">Sau giờ học, Trainer cũng cần nạp lại năng lượng. Đây là những sở thích của mình:</p>
+        <ul class="hobs" aria-label="Sở thích">
+          <li style="--c:var(--el)"><i class="fa-solid fa-earth-europe"></i>Ngôn ngữ &amp; Văn hóa Anh – Mỹ</li>
+          <li style="--c:var(--wl)"><i class="fa-solid fa-book-open"></i>Đọc sách &amp; Xem phim tiếng Anh</li>
+          <li style="--c:var(--rl)"><i class="fa-solid fa-volleyball"></i>Âm nhạc, Bóng chuyền &amp; Chơi game</li>
+          <li style="--c:var(--gl)"><i class="fa-solid fa-language"></i>Dịch thuật &amp; Giao tiếp tiếng Anh</li>
+        </ul>
+      </div>
+      <div class="hill">
+        <button class="mon snorlax" data-mon="snorlax" type="button" aria-label="Snorlax – bấm để nghe giới thiệu"></button>
+        <div class="zz" aria-hidden="true"><span style="--z:22px;--d:0s">Z</span><span style="--z:30px;--d:1.2s">Z</span><span style="--z:40px;--d:2.4s">Z</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIÊN HỆ ============ -->
+<style>
+#contact{padding-top:60px}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);align-items:center}
+.say-hi{font-size:clamp(56px,9vw,110px);line-height:1;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--red),9px 9px 0 var(--ink);margin:12px 0 16px}
+.thanks{max-width:56ch;margin:0 0 24px}
+.mailrow{display:flex;flex-wrap:wrap;gap:14px}
+.idc{padding:0;border-radius:26px;overflow:hidden;rotate:2deg;transition:rotate .5s var(--ease)}
+.idc:hover{rotate:-1deg}
+.idc .hd{padding:14px 20px;background:var(--water);border-bottom:3px solid var(--ink);color:#fff;font:400 9px var(--px);display:flex;align-items:center;gap:10px}
+.idc .hd img{width:22px;animation:spin 4s linear infinite}
+.idc .bd{padding:20px 22px}
+.idc h3{font-size:26px;margin-bottom:10px}
+.idc p{margin:0 0 8px;display:flex;gap:12px;align-items:baseline;font-size:15px}.idc p i{width:18px;color:var(--water2)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+footer{position:relative;z-index:1;padding:30px 20px 40px;text-align:center;font:600 14px var(--body);color:var(--mute)}
+footer b{display:block;font:400 9px var(--px);color:var(--ink);margin-bottom:10px}
+footer small{display:block;margin-top:6px;font-size:12px;opacity:.85}
+.totop{position:fixed;z-index:110;right:18px;bottom:18px;width:56px;height:56px;padding:8px;border-radius:50%;border:3px solid var(--ink);background:#fff;box-shadow:0 5px 0 var(--ink);cursor:pointer;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .3s,transform .4s var(--ease)}
+.totop.show{opacity:1;transform:none}
+.totop:hover img{animation:spin .6s linear infinite}
+.totop img{width:100%}
+</style>
+<section id="contact">
+  <div class="wrap ct">
+    <div class="rv"><span class="kick"><img data-ball alt="">THANK YOU FOR WATCHING! <em>· Conclusion &amp; Contact</em></span><h2 class="say-hi">Say hi!</h2>
+      <p class="thanks">Công nghệ và AI có thể mở rộng khả năng học tập, nhưng tư duy ngôn ngữ và hiểu biết văn hóa của con người mới tạo nên giá trị thật sự. Rất vui được kết nối và trao đổi cùng bạn!</p>
+      <div class="mailrow"><a class="btn b3" href="mailto:weidong10219@gmail.com"><i class="fa-solid fa-paper-plane"></i>Gửi tin nhắn ngay</a><button class="btn b4" id="copy" type="button"><i class="fa-regular fa-copy"></i><span>weidong10219@gmail.com</span></button></div></div>
+    <div class="idc box rv" style="--i:1"><div class="hd"><img data-ball alt="">TRAINER CARD · BACK</div><div class="bd"><h3>Hoàng Duy Đông</h3>
+      <p><i class="fa-solid fa-id-badge"></i>MSSV: 26040508 · Sinh viên Ngành Ngôn ngữ Anh</p>
+      <p><i class="fa-solid fa-book"></i>Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+      <p><i class="fa-solid fa-building-columns"></i>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</p>
+      <p><i class="fa-solid fa-envelope"></i>weidong10219@gmail.com</p></div></div>
+  </div>
+</section>
+</main>
+<footer><b>SAVE COMPLETE · GAME SAVED!</b>© 2026 Hoàng Duy Đông · Portfolio học tập phi thương mại phong cách Pokémon Trainer<small>Pokémon và hình ảnh nhân vật thuộc bản quyền của Nintendo, Game Freak và The Pokémon Company. Ảnh minh họa lấy từ kho mở PokeAPI.</small></footer>
+<button class="totop" id="totop" type="button" aria-label="Lên đầu trang"><img data-ball alt=""></button>
+
+<!-- ============ TRANG POKÉDEX CHI TIẾT ============ -->
+<style>
+.dlg{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:16px;background:rgba(29,43,79,.5);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.dlg.open{opacity:1;visibility:visible}
+.sheet{width:min(780px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--red);border:4px solid var(--ink);border-radius:30px;box-shadow:0 14px 0 var(--ink);transform:scale(.7) rotate(-3deg);transition:transform .5s var(--ease)}
+.dlg.open .sheet{transform:none}
+.shd{display:flex;align-items:center;gap:14px;padding:14px 18px}
+.shd .lights{display:flex;gap:7px;align-items:center;flex:none}
+.shd .lights i{width:12px;height:12px;border-radius:50%;border:3px solid var(--ink);background:var(--c)}
+.shd .lights i:first-child{width:30px;height:30px;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#7cc8ff 20%,#2b78e4 80%);box-shadow:0 0 0 3px #fff}
+.shd h3{flex:1;font-size:clamp(18px,2.4vw,24px);color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.shd .x{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid var(--ink);background:#fff;cursor:pointer;font-size:18px;transition:rotate .3s}
+.shd .x:hover{rotate:90deg}
+.sc{margin:0 14px 14px;padding:22px clamp(18px,3vw,30px);background:#fff;border:4px solid var(--ink);border-radius:20px;overflow:auto}
+.sc .no{display:inline-block;font:400 10px var(--px);background:var(--ink);color:#fff;padding:7px 10px;border-radius:8px;margin-bottom:8px}
+.sc .ch{font:600 14px var(--body);color:var(--mute);margin:0 0 6px}
+.sc h4{font-size:20px;margin:20px 0 8px;display:flex;align-items:center;gap:10px}
+.sc h4::before{content:'';width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:linear-gradient(var(--red) 0 45%,var(--ink) 45% 58%,#fff 58%)}
+.sc p{margin:0 0 10px}
+.rec{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rec li{padding:8px 12px 8px 38px;border:2px solid var(--ink);border-radius:12px;background:var(--wl);position:relative}
+.rec li::before{content:'\2713';position:absolute;left:10px;top:7px;width:20px;height:20px;display:grid;place-items:center;font-size:12px;font-weight:800;border-radius:50%;background:var(--grass);color:#fff;border:2px solid var(--ink)}
+.shot{margin:14px 0 6px;padding:8px;border:3px solid var(--ink);border-radius:16px;background:#f4f8ff}
+.shot .pic{min-height:200px;border-radius:10px}.shot .pic img{position:static;height:auto;object-fit:contain}
+.capx{text-align:center;font:600 14px var(--body);color:var(--mute)}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="sheet" id="sheet"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="0 0 40 60"><path d="M24 2 L6 34 H20 L14 58 L36 22 H22 Z" fill="#ffd23f" stroke="#1d2b4f" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BASE='https://hoangduydong-portfolio.vercel.app/';
+const SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/';
+const ART=id=>SPR+'pokemon/other/official-artwork/'+id+'.png';
+const BALL=SPR+'items/poke-ball.png';
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const CDN='https://cdnlms.vnu.edu.vn/dhqg.file.api/uploads/lms/document/26040508/';
+const COL=['#ff8a80','#7cc0ff','#ffd95a','#7fe0a8','#c9b6ff','#ffb27a'];
+const LIGHT=['#ffe0de','#d9ecff','#fff3c2','#d6f6e5','#ebe5ff','#ffe6d2'];
+setTimeout(()=>{const l=$('.loader');if(l)l.remove();},2600);
+
+// Ảnh của mình: thử đường dẫn tương đối, rồi bản trên Vercel; lỗi thì giữ khung thay thế
+function loadPics(root){
+  root.querySelectorAll('img[data-src]').forEach(im=>{
+    const n=im.dataset.src; let tried=0; im.removeAttribute('data-src');
+    im.onload=()=>im.closest('.pic').classList.add('ok');
+    im.onerror=()=>{ if(!tried++) im.src=BASE+n; };
+    im.src=n;
+  });
+}
+
+// Poké Ball nhỏ (ảnh vật phẩm từ PokeAPI); lỗi thì ẩn
+$$('img[data-ball]').forEach(im=>{im.onerror=()=>{im.style.visibility='hidden'};im.src=BALL;});
+
+// 6 Pokémon trong đội hình
+const TY={Fighting:'#c22e28',Steel:'#8a8aa8',Water:'#4a90f0',Electric:'#e0b000',Ghost:'#735797',Fairy:'#d685ad',Normal:'#9a9970'};
+const MON={
+ lucario:{id:448,n:'Lucario',t:['Fighting','Steel'],s:'Lucario cảm nhận được “aura” của sự tập trung và kỷ luật: Đông học có phương pháp, làm bài nào chắc bài đó, và đã nộp đủ 6 bài thực hành của học phần!'},
+ squirtle:{id:7,n:'Squirtle',t:['Water'],s:'Squirtle! Squirtle! Đông năng động và linh hoạt, chuyển đổi nhịp nhàng giữa tiếng Anh, tiếng Việt và các công cụ số.'},
+ mudkip:{id:258,n:'Mudkip',t:['Water'],s:'Mudkip thả từng bong bóng tò mò… Đông luôn ham học hỏi, thích khám phá cách công nghệ và AI giúp người học ngoại ngữ tiến bộ nhanh hơn mà vẫn giữ tư duy độc lập.'},
+ luxray:{id:405,n:'Luxray',t:['Electric'],s:'Luxray đang nạp năng lượng AI cho các bài thực hành! Prompt Engineering, ChatGPT, Gemini, Claude… nhưng mọi kết quả đều phải qua bước kiểm chứng.'},
+ mimikyu:{id:778,n:'Mimikyu',t:['Ghost','Fairy'],s:'Mimikyu lén ló ra từ sau tấm vải… 6 mục Pokédex bên dưới là hành trình sáng tạo của Đông: từ File Explorer, nguồn học thuật, prompt, Google Workspace đến infographic và AI có trách nhiệm.'},
+ snorlax:{id:143,n:'Snorlax',t:['Normal'],s:'Zzz… Snorlax đang nghỉ ngơi sau giờ học tiếng Anh và chơi bóng chuyền… Đông còn thích đọc sách, xem phim tiếng Anh, nghe nhạc và chơi game nữa đó… Zzz…'}
+};
+$$('.mon').forEach(b=>{
+  const m=MON[b.dataset.mon];
+  b.innerHTML=`<span class="mi"><span class="mph">${m.n}</span><img alt="${m.n}" loading="lazy"></span><span class="sh"></span>${b.dataset.mon==='lucario'||b.dataset.mon==='luxray'||b.dataset.mon==='snorlax'?'<span class="tap">CLICK!</span>':''}`;
+  const im=b.querySelector('img');
+  im.onload=()=>b.classList.add('got');
+  im.src=ART(m.id);
+});
+
+// Bong bóng thoại kiểu Pokédex
+const say=$('#say'); let sayFor=null, typeT=null;
+function typeIn(el,txt,speed){clearInterval(typeT);el.textContent='';let i=0;const c=[...txt];typeT=setInterval(()=>{el.textContent+=c[i++]||'';if(i>=c.length)clearInterval(typeT);},speed);}
+function place(b){
+  const r=b.getBoundingClientRect(), w=say.offsetWidth, h=say.offsetHeight;
+  let x=r.left+r.width/2-w/2; x=Math.max(12,Math.min(x,innerWidth-w-12));
+  let y=r.top-h-18, below=false; if(y<80){y=r.bottom+18;below=true;}
+  if(below&&y+h>innerHeight-10){y=Math.max(80,innerHeight-h-10);}
+  say.style.left=x+'px'; say.style.top=y+'px';
+  say.style.setProperty('--ox',Math.max(24,Math.min(w-24,r.left+r.width/2-x))+'px');
+  say.classList.toggle('below',below);
+}
+function openSay(b){
+  const m=MON[b.dataset.mon];
+  $('#sayNo').textContent='No.'+String(m.id).padStart(3,'0');
+  $('#sayName').textContent=m.n;
+  $('#sayTy').innerHTML=m.t.map(t=>`<span class="ty" style="--tc:${TY[t]}">${t}</span>`).join(' ');
+  sayFor=b; say.classList.add('show'); place(b);
+  typeIn($('#sayTx'),m.s,22);
+  b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
+  if(b.dataset.mon==='mimikyu') b.classList.add('stay');
+}
+function closeSay(){say.classList.remove('show');clearInterval(typeT);if(sayFor&&sayFor.dataset.mon==='mimikyu')sayFor.classList.remove('stay');sayFor=null;}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.mon');
+  if(b){e.stopPropagation(); if(sayFor===b){closeSay();return;} openSay(b); const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/3,14); return;}
+  if(say.classList.contains('show')&&(!e.target.closest('#say')||e.target.closest('#sayX')))closeSay();
+});
+addEventListener('scroll',()=>{if(sayFor){const r=sayFor.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)closeSay();else place(sayFor);}},{passive:true});
+addEventListener('resize',()=>{if(sayFor)place(sayFor);});
+
+// Tên: từng chữ nảy vào
+{ let k=0; const n=$('#name'); $$('#name > span').forEach(w=>{w.innerHTML=`<span class="wd">${[...w.textContent.normalize('NFC')].map(c=>`<span class="l" style="--i:${k++}">${c}</span>`).join('')}</span>`;}); setTimeout(()=>n.classList.add('ready'),1700+k*65+1000); }
+
+// Dòng chữ tự gõ
+{
+  const L=['Sinh viên Ngành Ngôn ngữ Anh – ULIS','Biên – Phiên dịch Anh ↔ Việt','Ứng dụng AI có trách nhiệm trong học ngoại ngữ'];
+  const el=$('#typer'); let li=0,ci=0,del=false;
+  const tick=()=>{const w=[...L[li]];
+    if(!del){ci++; el.textContent=w.slice(0,ci).join(''); if(ci>=w.length){del=true;return setTimeout(tick,1900);} }
+    else{ci--; el.textContent=w.slice(0,ci).join(''); if(ci<=0){del=false;li=(li+1)%L.length;} }
+    setTimeout(tick,del?28:55);};
+  setTimeout(tick,2600);
+}
+
+// Nền trời: mây + lấp lánh
+{
+  const sky=$('#sky'); let h='';
+  [[8,220,60,-5],[22,160,80,-30],[46,260,95,-60],[68,180,70,-15],[84,240,110,-80]].forEach(([t,w,s,d])=>h+=`<span class="cloud" style="--t:${t}%;--w:${w}px;--s:${s}s;--d:${d}s"></span>`);
+  const C=['#ffd23f','#4aa3ff','#ff9cc9','#4cc98a','#b7a4ff'];
+  for(let i=0;i<22;i++)h+=`<span class="spark" style="--x:${Math.random()*100}%;--y:${Math.random()*100}%;--z:${8+Math.random()*12}px;--c:${C[i%5]};--s:${2.5+Math.random()*3}s;--d:${-Math.random()*4}s"></span>`;
+  sky.innerHTML=h;
+}
+
+// Bong bóng nước của Mudkip
+$('#bubbles').innerHTML=Array.from({length:9},(_,i)=>`<i style="--x:${10+Math.random()*80}%;--z:${8+Math.random()*16}px;--s:${3+Math.random()*2.5}s;--d:${i*.6}s;--dx:${(Math.random()-.5)*50}px"></i>`).join('');
+
+// Tia sét quanh Luxray
+$('#lux').insertAdjacentHTML('beforeend',[[-4,10,-20,'1.8s','0s'],[78,6,18,'2.2s','.6s'],[86,52,30,'1.6s','1.1s'],[-8,58,-35,'2.6s','.3s']].map(([x,y,r,s,d])=>`<svg class="bolt" style="--x:${x}%;--y:${y}%;--r:${r}deg;--s:${s};--d:${d}" viewBox="0 0 40 60" aria-hidden="true"><use href="#bolt"/></svg>`).join(''));
+
+// Move Set: khung trận đấu
+{
+  const msg=$('#bmsg'), box=$('#battle');
+  $$('.mv').forEach(b=>b.addEventListener('click',()=>{
+    const n=b.querySelector('b').textContent, d=b.querySelector('small').textContent;
+    b.classList.remove('fire'); void b.offsetWidth; b.classList.add('fire');
+    box.classList.remove('zap'); void box.offsetWidth; box.classList.add('zap');
+    const end=b.dataset.k==='t'?'Năng lượng số tăng lên!':'Kết nối ngôn ngữ thành công!';
+    typeIn(msg,`Đông dùng ${n}! (${d}) · ${end}`,18);
+    const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,12,b.dataset.k==='t'?['#ffd23f','#f2ae00','#fff']:['#4aa3ff','#7cc8ff','#fff']);
+    const lx=$('.mon.luxray'); lx.classList.remove('hop'); void lx.offsetWidth; lx.classList.add('hop');
+  }));
+}
+
+// 6 bài tập
+const P=[
+ {n:'I',ch:'Chương 1: Máy tính và các thiết bị ngoại vi',m:'Mục 1.4',t:'Thao tác cơ bản với tệp tin và thư mục',
+  goal:'Thành thạo các thao tác tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin, thư mục trên Windows để quản lý học liệu cá nhân gọn gàng, khoa học.',
+  proc:['Thực hiện trọn vẹn chuỗi 12 bước trên File Explorer: mở bằng Windows + E, vào ổ đĩa dữ liệu trong This PC, tạo thư mục thực hành theo quy tắc ThucHanh_HoTenSinhVien, tạo tệp GhiChu.txt và đổi tên thành GhiChuQuanTrong.txt, tạo thư mục con TaiLieu.','Tiếp theo là sao chép (Copy & Paste), di chuyển tệp DiChuyen.txt (Cut & Paste), xóa vào Thùng rác, xóa vĩnh viễn bằng Shift + Delete và khôi phục tệp bằng Restore trong Recycle Bin. Mỗi bước đều có ảnh chụp màn hình minh chứng.'],
+  tags:['FileExplorer','Shortcuts','DigitalSkills'],ft:'DOCX',url:CDN+'20261018/tmpzdlbdo_26040508_hoang-duy-dong.docx',
+  rec:['12 thao tác chuẩn trên File Explorer','Thư mục ThucHanh, tệp GhiChuQuanTrong.txt, thư mục con TaiLieu','Copy – Cut – Paste, xóa và xóa vĩnh viễn','Khôi phục tệp từ Recycle Bin'],
+  meta:[['fa-file-word','Báo cáo .docx'],['fa-images','29 ảnh minh chứng'],['fa-calendar','18/10/2026']]},
+ {n:'II',ch:'Chương 2: Khai thác dữ liệu và thông tin',m:'Mục 2.4',t:'Tìm kiếm và đánh giá thông tin học thuật',
+  goal:'Rèn kỹ năng tìm kiếm và đánh giá thông tin học thuật cho một chủ đề gắn với ngành Ngôn ngữ Anh:',q:'Vai trò của tiếng Anh chuyên ngành Logistics trong chuỗi cung ứng quốc tế của các doanh nghiệp xuất nhập khẩu tại Việt Nam.',
+  proc:['Thu thập 10 tài liệu từ tạp chí khoa học, sách chuyên khảo và cơ sở dữ liệu học thuật, như sách English for Logistics and International Trade (Comfort & Brieger, Oxford University Press, 2022), bài báo trên tạp chí English for Specific Purposes (Jenkins, 2024) và nghiên cứu khảo sát 150 doanh nghiệp xuất nhập khẩu của Trần Thị Mai & Lê Hoàng Nam (2024).','Mỗi nguồn được đánh giá theo 5 tiêu chí: tác giả, cơ quan xuất bản, phương pháp nghiên cứu, trích dẫn (DOI) và tính cập nhật, rồi xếp hạng độ tin cậy (Cao, Khá – Cao, Khá) trong bảng tổng hợp.'],
+  tags:['ESP','Logistics','SourceEvaluation','Harvard'],ft:'DOCX',url:CDN+'20261025/tmp3jicq6_188_hoang-duy-dong_b2.docx',
+  rec:['Chủ đề: tiếng Anh chuyên ngành Logistics (ESP)','10 tài liệu tham khảo, chủ yếu là bài báo khoa học','Đánh giá theo 5 tiêu chí, xếp hạng độ tin cậy','Danh mục tài liệu tham khảo chuẩn Harvard'],
+  meta:[['fa-file-word','Báo cáo .docx'],['fa-book','10 nguồn'],['fa-calendar','25/10/2026']]},
+ {n:'III',ch:'Chương 3: Tổng quan về trí tuệ nhân tạo',m:'Mục 3.4',t:'Viết Prompt hiệu quả cho các tác vụ học tập',
+  goal:'Tối ưu hóa prompt engineering trong học tập: chuyển từ “hỏi đáp” sang “thiết kế cách AI suy luận” để nhận được câu trả lời sát chuyên môn.',
+  proc:['Chọn 3 tác vụ: tóm tắt truyện ngắn “Lão Hạc” (Nam Cao) mà vẫn giữ giá trị nhân đạo, giải thích khái niệm lạm phát cho người mới bắt đầu, và tạo bộ câu hỏi ôn tập môn Nhập môn Công nghệ số. Mỗi tác vụ có 3 phiên bản prompt: cơ bản, cải tiến (giới hạn độ dài, định dạng, ví dụ) và nâng cao (vai chuyên gia, suy luận từng bước, ẩn dụ, thang Bloom).','Kết quả khác biệt rõ: bản tóm tắt nâng cao biết bình luận nhân cách nhân vật thay vì liệt kê sự việc; phần giải thích lạm phát dùng ẩn dụ “đấu giá” để làm rõ quan hệ cung cầu; bộ câu hỏi được phân hóa theo mức độ và có giải thích đáp án.'],
+  tags:['PromptEngineering','RolePrompting','ChainOfThought','Bloom'],ft:'PDF',url:CDN+'20261115/tmp3yp1m3_nmcns_26040508_hoang-duy-dong1.pdf',
+  rec:['Văn học: tóm tắt “Lão Hạc” – Nam Cao','Kinh tế: giải thích khái niệm lạm phát','Ôn tập: câu hỏi theo thang Bloom','9 prompt, 3 cấp độ và 4 nguyên tắc vàng'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-file-lines','13 trang'],['fa-robot','9 prompt']]},
+ {n:'IV',ch:'Chương 4: Giao tiếp và hợp tác trong môi trường số',m:'Mục 4.4',t:'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',
+  goal:'Thành thạo hệ sinh thái Google Workspace để cộng tác hiệu quả trong dự án nhóm giữa kỳ môn Công nghệ số và AI.',
+  proc:['Google Docs: dùng một Master Document với style Heading 1–3 thống nhất, góp ý bằng chế độ Suggesting thay vì sửa trực tiếp, chỉ resolve comment khi cả nhóm đã thống nhất, và đặt tên các mốc trong Version History để khôi phục khi cần.','Google Drive: đặt tên tệp theo quy tắc Ngày_DựÁn_TênFile_PhiênBản, chia 3 thư mục (Tài liệu nghiên cứu, Bản nháp, Kết quả cuối) và dùng Shared Drive với quyền Contributor để tránh xóa nhầm. Google Meet + Calendar: gửi agenda trước, dùng Polls và Q&A để lấy ý kiến nhanh, ghi hình và lưu biên bản họp.'],
+  tags:['GoogleWorkspace','Teamwork','VersionControl'],ft:'PDF',url:CDN+'20261115/tmpvwsij4_nmcns_26040508_hoang-duy-dong3.pdf',
+  rec:['Google Docs: Master Doc, Suggesting, Version History','Google Drive: quy tắc đặt tên, Shared Drive, phân quyền','Google Meet + Calendar: agenda, Polls, biên bản họp','7 thách thức cộng tác và giải pháp tương ứng'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-users','Dự án nhóm']]},
+ {n:'V',ch:'Chương 5: Sáng tạo nội dung số',m:'Mục 5.4',t:'Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung',
+  goal:'Xây dựng bộ infographic học thuật và cẩm nang số giúp tân sinh viên ULIS dùng AI tạo sinh để rèn tư duy phản biện và nhận diện lỗi ngụy biện (logical fallacies) trong viết luận tiếng Anh.',
+  proc:['Phối hợp 3 công cụ AI: ChatGPT-4o làm cố vấn kịch bản logic (prompt cấu trúc Role – Context – Task – Constraints – Output), Gemini 1.5 Pro tra cứu số liệu và nghiên cứu thực nghiệm, Grok 2 tạo hình ảnh 3D isometric (cán cân công lý trên trang sách) và gợi ý bảng màu xanh cobalt – vàng ánh kim.','Từ bản nháp 1 phụ thuộc nhiều vào AI, mình viết lại khoảng 55% nội dung, cắt 60% chữ, thay ví dụ bằng đề IELTS và VNU Academic Writing, tự dựng lưới thiết kế 3 tầng và thêm mã QR dẫn tới kho bài tập. Sản phẩm cuối là poster A4 dọc gồm 4 khối: mô hình lập luận Toulmin, 4 bẫy ngụy biện kèm ví dụ Before – After, chiến lược Claim – Evidence – Warrant và quy chuẩn liêm chính học thuật.'],
+  img:'proj5-poster.png',cap:'Poster infographic hoàn thiện (trích từ báo cáo)',
+  tags:['ChatGPT','Gemini','Grok','CriticalThinking','HumanInTheLoop'],ft:'PDF',url:CDN+'20261120/tmpac2vaj_26040508_hoang-duy-dong.pdf',
+  rec:['Poster A4: tư duy phản biện và ngụy biện trong viết luận tiếng Anh','3 công cụ AI: ChatGPT-4o, Gemini 1.5 Pro, Grok 2','Draft 1 → Draft 2: tự viết lại 55% nội dung','Phân tích vai trò AI và đạo đức sáng tạo'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-palette','Infographic'],['fa-calendar','20/11/2026']]},
+ {n:'VI',ch:'Chương 6: An toàn và liêm chính học thuật trong môi trường số',m:'Mục 6.4',t:'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',
+  goal:'Sử dụng Claude có trách nhiệm trong phân tích ẩn dụ ý niệm (Conceptual Metaphor) tiếng Anh, đồng thời tuân thủ chính sách AI của ĐHQG Hà Nội.',
+  proc:['Đối chiếu chính sách AI tạo sinh của ĐHQGHN (khuyến khích dùng AI làm trợ lý, cấm sao chép nguyên văn, bắt buộc khai báo minh bạch, người học tự chịu trách nhiệm về dẫn chứng) với ĐH Bách khoa Hà Nội và ĐH Quốc gia Singapore (NUS).','Thực hành với Claude 3.5 Sonnet: phân tích hai câu “Inflation is eating away at household savings” và “Wall Street reacted nervously today”. Mình phát hiện Claude xếp nhầm “Wall Street” vào ẩn dụ cấu trúc (thực chất là hoán dụ THE PLACE FOR THE INSTITUTION) và bịa số trang khi trích dẫn Metaphors We Live By (Lakoff & Johnson, 1980). Mình đã đối chiếu bản gốc trên Zotero, ghi chú sửa lỗi trên Notion và trích dẫn việc dùng AI theo APA 7th.'],
+  img:'proj6-infographic.png',cap:'Flowchart 4 bước kiểm chứng AI có trách nhiệm (trích từ báo cáo)',
+  tags:['Claude','ConceptualMetaphor','AcademicIntegrity','APA7'],ft:'PDF',url:CDN+'20261212/tmpsggyrv_26040508_hoang-duy-dong.pdf',
+  rec:['Chính sách AI: ĐHQGHN, ĐH Bách khoa Hà Nội, NUS','Claude 3.5 Sonnet: phát hiện lỗi phân loại và trích dẫn bịa','Bộ 6 nguyên tắc liêm chính cá nhân','Infographic 4 bước kiểm chứng AI'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-shield-halved','Infographic'],['fa-calendar','12/12/2026']]}
+];
+const ico=f=>f==='PDF'?'fa-file-pdf':'fa-file-word';
+const NO=i=>'#'+String(i+1).padStart(3,'0');
+const tagHtml=(p,i)=>p.tags.map((t,k)=>`<span style="--t:${LIGHT[(i+k+1)%6]}">#${t}</span>`).join('');
+$('#chips').innerHTML=P.map((p,i)=>`<a href="#p${i+1}" style="--c:${LIGHT[i]}"><b>${NO(i)}</b>${p.t}</a>`).join('');
+$('#lklist').innerHTML=P.map((p,i)=>`<li><a href="#p${i+1}">${p.t}</a></li>`).join('');
+$('#dexes').innerHTML=P.map((p,i)=>`
+ <article class="dex rv" id="p${i+1}" style="--c:${COL[i]};--k:${i};--i:${i%3}">
+  <span class="got-stamp"><i class="fa-solid fa-check"></i>ĐÃ NỘP</span>
+  <div class="dx">
+   <div class="dsc" style="--k:${i}"><span class="no">${NO(i)}</span><span class="rn">${p.n}</span><span class="mc">${p.m}</span></div>
+   <div class="db">
+    <p class="ch">${p.ch}</p>
+    <h3>${p.t}</h3>
+    <p class="goal">${p.goal}${p.q?`<q>${p.q}</q>`:''}</p>
+    <div class="tags">${tagHtml(p,i)}</div>
+    <div class="meta">${p.meta.map(m=>`<span><i class="fa-solid ${m[0]}"></i>${m[1]}</span>`).join('')}</div>
+    <div class="acts"><button class="btn" type="button" data-open="${i}"><i class="fa-solid fa-magnifying-glass"></i>Xem chi tiết</button><a class="btn b4" href="${p.url}" target="_blank" rel="noopener"><i class="fa-solid ${ico(p.ft)}"></i>Mở file ${p.ft}</a></div>
+   </div>
+  </div>
+ </article>`).join('');
+
+// Nghiêng 3D thẻ Pokédex theo chuột
+if(fine) $$('.dex').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*10)+'deg');c.style.setProperty('--rx',(-y*10)+'deg');});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');});
+});
+
+// Khuôn viên
+{
+  const C=[['campus-a2.jpg','Tòa A2 – Creating Opportunities Together','Tòa A2'],['campus-stairs.jpg','Góc cầu thang mùa thu','cầu thang'],['campus-pergola.jpg','Hành lang hoa giấy','hoa giấy'],['campus-pigeons.jpg','Những người bạn bồ câu','bồ câu']];
+  const R=[-2,2,-2,2];
+  $('#locs').innerHTML=C.map(([f,cap,s],i)=>`<figure class="loc box rv" style="--c:${COL[i]};--rr:${R[i]}deg;--i:${i}"><span class="pin"></span><div class="pic" style="--a:${LIGHT[i]};--b:${LIGHT[(i+2)%6]}"><span class="ph"><span>${s}</span></span><img data-src="${f}" alt="${cap}"></div><figcaption><b>LOCATION 0${i+1}</b>${cap}</figcaption></figure>`).join('');
+}
+loadPics(document);
+
+// Trang Pokédex chi tiết
+const dlg=$('#dlg'), sheet=$('#sheet'); let lastBtn=null;
+function openP(i){
+  const p=P[i];
+  sheet.innerHTML=`<div class="shd"><span class="lights"><i></i><i style="--c:#ff9cc9"></i><i style="--c:#ffd23f"></i><i style="--c:#4cc98a"></i></span><h3 id="dt">Bài ${i+1}: ${p.t}</h3><button class="x" type="button" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="sc"><span class="no">POKEDEX ${NO(i)}</span><p class="ch">${p.ch} · ${p.m}</p>
+   <h4>Mục tiêu</h4><p>${p.goal}${p.q?` <i>“${p.q}”</i>`:''}</p>
+   <h4>Quy trình &amp; Kết quả</h4>${p.proc.map(x=>`<p>${x}</p>`).join('')}
+   ${p.img?`<div class="shot"><div class="pic"><span class="ph"><span>ảnh trích từ báo cáo</span></span><img data-src="${p.img}" alt="${p.cap}"></div></div><p class="capx">${p.cap}</p>`:''}
+   <h4>Hồ sơ bài làm · Đã nộp</h4><ul class="rec">${p.rec.map(r=>`<li>${r}</li>`).join('')}</ul>
+   <div class="meta" style="margin:18px 0">${p.meta.map(m=>`<span><i class="fa-solid ${m[0]}"></i>${m[1]}</span>`).join('')}</div>
+   <div class="tags">${tagHtml(p,i)}</div>
+   <a class="btn" href="${p.url}" target="_blank" rel="noopener"><i class="fa-solid ${ico(p.ft)}"></i>Mở file ${p.ft}</a></div>`;
+  loadPics(sheet);
+  dlg.classList.add('open'); document.body.style.overflow='hidden'; sheet.querySelector('.sc').scrollTop=0;
+  sheet.querySelector('.x').focus();
+}
+function closeP(){dlg.classList.remove('open');document.body.style.overflow='';if(lastBtn)lastBtn.focus();}
+$('#dexes').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){lastBtn=b;openP(+b.dataset.open);}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))closeP();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(dlg.classList.contains('open'))closeP();else closeSay();}});
+
+// Tab hệ (giới thiệu)
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('.card').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);});
+
+// Sao chép email
+$('#copy').addEventListener('click',async()=>{const s=$('#copy span');
+  try{await navigator.clipboard.writeText('weidong10219@gmail.com');s.textContent='Đã chép vào Pokédex!';}catch(_){s.textContent='weidong10219@gmail.com';}
+  setTimeout(()=>s.textContent='weidong10219@gmail.com',2200);});
+
+// Hiện dần, đếm số, điều hướng, thanh EXP
+const countUp=el=>{const n=+el.dataset.n;let s=null;const f=t=>{s??=t;const k=Math.min((t-s)/1300,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(countUp);revealObs.unobserve(t);setTimeout(()=>t.classList.remove('rv'),1500);}}),{threshold:.12});
+$$('.rv').forEach(el=>revealObs.observe(el));
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=$(`#links a[href="#${e.target.id}"]`);if(a){const L=$('#links');L.scrollTo({left:a.offsetLeft-L.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}}),{rootMargin:'-45% 0px -50% 0px'});
+['cover','about','skills','edu','campus','projects','reflect','rest','contact'].forEach(id=>navObs.observe(document.getElementById(id)));
+{
+  const bar=$('#exp'), top=$('#totop'); let ticking=false;
+  const on=()=>{ticking=false;const h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%'; top.classList.toggle('show',scrollY>innerHeight);};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(on);}},{passive:true});
+  top.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+}
+
+// Tung sao khi bấm
+function burst(x,y,n=10,cols=['#ffd23f','#4aa3ff','#ff9cc9','#4cc98a','#b7a4ff']){
+  for(let i=0;i<n;i++){const s=document.createElement('span');const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+    s.className='burst';s.style.cssText=`left:${x}px;top:${y}px;--z:${8+Math.random()*12}px;--c:${cols[i%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--rot:${Math.random()*360}deg`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),850);}
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.mon,.mv,input,textarea'))burst(e.clientX,e.clientY,7);});
+
+// Vệt sao lấp lánh theo con trỏ
+if(fine){
+  const cv=$('#trail'), cx=cv.getContext('2d'); let W=0,H=0,pts=[],last=0;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);};
+  size(); addEventListener('resize',size);
+  const C=['#ffd23f','#4aa3ff','#ff9cc9','#4cc98a'];
+  addEventListener('pointermove',e=>{const t=performance.now();if(t-last<16)return;last=t;pts.push({x:e.clientX,y:e.clientY,l:1,s:3+Math.random()*4,c:C[(Math.random()*4)|0],vy:.3+Math.random()*.6});if(pts.length>70)pts.shift();},{passive:true});
+  const star=(x,y,s)=>{cx.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.4:s,a=i*Math.PI/4;cx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}cx.closePath();cx.fill();};
+  const loop=()=>{cx.clearRect(0,0,W,H);pts.forEach(p=>{p.l-=.025;p.y+=p.vy;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;star(p.x,p.y,p.s*p.l+1);});pts=pts.filter(p=>p.l>0);cx.globalAlpha=1;requestAnimationFrame(loop);};
+  loop();
+}
+}
+</script>
+</body>
+</html>
